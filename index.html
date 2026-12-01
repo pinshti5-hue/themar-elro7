@@ -403,7 +403,7 @@ dialog h3{margin:0 0 4px;font-size:17px}
   .side,.bnav,.appbar,.noprint,.demo,.btn,.seg{display:none!important}
   body{background:#fff;font-size:12px}.content{padding:0}main{padding:0;max-width:none}
   .printhead{display:flex;gap:12px;align-items:center;border-bottom:2px solid #7a1f2b;padding-bottom:8px;margin-bottom:10px}
-  .printhead img{width:48px;height:48px;border-radius:10px}
+  .printhead img{width:auto;height:48px;max-width:120px;object-fit:contain;border-radius:6px}
   .card,.tw,.kpi{box-shadow:none;break-inside:avoid}
 }
 
@@ -669,6 +669,14 @@ body::after{width:55vmax;height:55vmax;bottom:-28vmax;left:-20vmax;background:#7
 .qpick .prow .av{width:36px;height:36px;font-size:14px}
 @media(prefers-reduced-motion:reduce){body::before,body::after,.hero .live,.kpi .spk .s{animation:none!important}.kpi .spk .s{stroke-dashoffset:0}}
 
+
+/* اللوجو وصورة الكنيسة: تظهر كاملة بمقاسها من غير قص ولا مط */
+:is(.logo,.lglogo,.seal,#lgprev,.av):has(>img){background:#fff!important;padding:3px;box-sizing:border-box}
+:is(.logo,.lglogo,.seal,#lgprev,.av)>img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:inherit;display:block}
+.seal:has(>img){padding:6px}
+:is(.logo,.lglogo,#lgprev):has(>img){width:auto!important;min-width:var(--lh,34px);max-width:calc(var(--lh,34px) * 2.2)}
+:is(.logo,.lglogo,#lgprev)>img{width:auto!important;max-width:100%}
+.appbar .logo:has(>img),.side .brand .logo:has(>img){max-width:calc(var(--lh,34px) * 1.6)!important}.side .brand .logo{--lh:40px}.lglogo{--lh:76px}.login .logo{--lh:72px}#lgprev{--lh:56px}
 </style>
 </head>
 <body>
@@ -1431,7 +1439,7 @@ function churchDlg() {
 }
 function pickLogo(file) {
   if (!file) return; const img = new Image(), r = new FileReader();
-  r.onload = () => { img.onload = () => { const c = document.createElement('canvas'), z = 192; c.width = c.height = z; const x = c.getContext('2d'); const s = Math.min(img.width, img.height); x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, z, z); window._logo = c.toDataURL('image/png'); $('#lgprev').innerHTML = `<img src="${window._logo}" style="width:100%;height:100%;object-fit:cover">`; }; img.src = r.result; };
+  r.onload = () => { img.onload = () => { const c = document.createElement('canvas'), k = Math.min(1, 512 / Math.max(img.width, img.height)); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', .9); if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/png'); window._logo = d; $('#lgprev').innerHTML = `<img src="${d}" alt="">`; }; img.src = r.result; };
   r.readAsDataURL(file);
 }
 function priestDlg(id) {
