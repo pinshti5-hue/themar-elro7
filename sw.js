@@ -1,5 +1,5 @@
 // يخلي الموقع يفتح بسرعة ويشتغل كتطبيق. البيانات نفسها دايماً من النت.
-const C = 'tanawol-v16';
+const C = 'tanawol-v18';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'icon.svg', 'manifest.webmanifest']))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
